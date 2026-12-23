@@ -1,0 +1,42 @@
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(2, 3, 4, 5, 6, 7);
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print("S novym godom,");
+  lcd.setCursor(13, 1);
+  lcd.print("7b!");
+  delay(1000);
+  lcd.clear();
+}
+
+int d1 = 0;
+int d2 = 0;
+int d3 = 0;
+int d4 = 0;
+bool flag = 0;
+
+void loop() {
+  int R = analogRead(A0);
+  lcd.setCursor(0, 1);
+  lcd.print(d1);
+  lcd.print(d2);
+  lcd.print(d3);
+  lcd.print(d4);
+  delay(100);
+  lcd.clear();
+
+  int D = map(R, 0, 1023, 0, 9);
+  lcd.setCursor(9, 1);
+  lcd.print(D);
+
+  if (digitalRead(8)) {
+    if (flag == 0) {
+      flag = 1;
+      d1 = d2;
+      d2 = d3;
+      d3 = d4;
+      d4 = D;
+    }
+  } else flag = 0;
+}
